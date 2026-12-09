@@ -5,6 +5,13 @@ message: >
 title: "facet-bgsp: companion code for Polar Ascent for Sparse PCA on the Stiefel Manifold"
 version: 2.0.0
 doi: 10.5281/zenodo.23460512
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23460512
+    description: Concept DOI (all versions; resolves to the latest)
+  - type: doi
+    value: 10.5281/zenodo.25027417
+    description: Version 2.0.0
 license: MIT
 repository-code: "https://github.com/osolari/facet-bgsp"
 authors:

@@ -1,6 +1,6 @@
 # facet-bgsp
 
-Companion code for *Polar Ascent for Sparse PCA on the Stiefel Manifold: Exact Models, Finite Identification and Local Rates* (Omid Shams Solari, 2026), version 2.0.0. Archived on Zenodo under the concept DOI [10.5281/zenodo.23460512](https://doi.org/10.5281/zenodo.23460512), which resolves to the latest release. The estimators are in the [facet-core](https://pypi.org/project/facet-core/) library (import name `facet`); this package holds the experiment drivers, their configurations and smoke tests.
+Companion code for *Polar Ascent for Sparse PCA on the Stiefel Manifold: Exact Models, Finite Identification and Local Rates* (Omid Shams Solari, 2026), version 2.0.0. Archived on Zenodo: version 2.0.0 is [10.5281/zenodo.25027417](https://doi.org/10.5281/zenodo.25027417); [10.5281/zenodo.23460512](https://doi.org/10.5281/zenodo.23460512) covers all versions and resolves to the latest. The estimators are in the [facet-core](https://pypi.org/project/facet-core/) library (import name `facet`); this package holds the experiment drivers, their configurations and smoke tests.
 
 ## Install
 
