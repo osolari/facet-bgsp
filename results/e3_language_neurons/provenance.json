@@ -1,0 +1,162 @@
+{
+  "timestamp_utc": "2026-12-09T21:27:47+00:00",
+  "git": {
+    "sha": "96b8c669abb168bb991576af4fd8e51634f919e7",
+    "dirty": true
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "config": {
+    "name": "e3_language_neurons",
+    "seed": 20261128,
+    "languages": [
+      "eng_Latn",
+      "fra_Latn",
+      "spa_Latn",
+      "por_Latn",
+      "vie_Latn",
+      "ind_Latn",
+      "cmn_Hans",
+      "arb_Arab",
+      "hin_Deva",
+      "ben_Beng"
+    ],
+    "data": {
+      "source": "hf",
+      "dataset": "openlanguagedata/flores_plus",
+      "local_dir": "data/flores_plus",
+      "select_split": "dev",
+      "eval_split": "devtest",
+      "select_per_language": null,
+      "eval_per_language": 500
+    },
+    "models": [
+      {
+        "slug": "gemma2_2b",
+        "tag": "Gemma",
+        "label": "Gemma-2-2B",
+        "name": "google/gemma-2-2b",
+        "sae": {
+          "repo": "google/gemma-scope-2b-pt-mlp",
+          "width": "16k",
+          "target_l0": 100,
+          "min_fve": 0.3
+        }
+      },
+      {
+        "slug": "qwen3_1b7",
+        "tag": "Qwen",
+        "label": "Qwen3-1.7B",
+        "name": "Qwen/Qwen3-1.7B-Base",
+        "sae": {
+          "format": "qwen_scope",
+          "repo": "Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_100",
+          "k": 100,
+          "min_fve": 0.3
+        }
+      },
+      {
+        "slug": "bloom_1b7",
+        "tag": "Bloom",
+        "label": "BLOOM-1b7",
+        "name": "bigscience/bloom-1b7"
+      },
+      {
+        "slug": "xglm_1b7",
+        "tag": "Xglm",
+        "label": "XGLM-1.7B",
+        "name": "facebook/xglm-1.7B"
+      }
+    ],
+    "runtime": {
+      "device": "cuda",
+      "dtype": "bfloat16",
+      "attn_implementation": "eager",
+      "max_length": 128,
+      "batch_size": 32,
+      "relevance_batch_size": 8,
+      "eval_batch_size": 32
+    },
+    "layers": "all",
+    "budgets": [
+      8,
+      32
+    ],
+    "report_budget": 32,
+    "methods": [
+      "asum",
+      "asq",
+      "asum_between",
+      "asq_between",
+      "pca",
+      "varimax",
+      "sparsepca",
+      "contrast",
+      "lape",
+      "crane",
+      "random",
+      "sae"
+    ],
+    "gpower": {
+      "device": "cuda",
+      "dtype": "float64",
+      "max_iterations": 500,
+      "tolerance": 1e-08
+    },
+    "sparsepca": {
+      "ratio": 0.85,
+      "refine": 8,
+      "max_iter": 200
+    },
+    "steering": {
+      "source": "eng_Latn",
+      "alt_source": "fra_Latn",
+      "prompts": 100,
+      "prompt_words": 8,
+      "max_new_tokens": 24,
+      "batch_size": 25,
+      "scale": 1.0
+    },
+    "stability": {
+      "resamples": 20,
+      "layers": "every4",
+      "budgets": [
+        32
+      ],
+      "methods": [
+        "asum",
+        "asq",
+        "asum_between",
+        "asq_between",
+        "pca",
+        "varimax",
+        "contrast",
+        "lape",
+        "crane",
+        "sae"
+      ]
+    },
+    "probe": {
+      "budgets": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "C": 1.0,
+      "max_iter": 2000
+    },
+    "bootstrap": 2000,
+    "figure": true
+  },
+  "counts": {
+    "rows": 92,
+    "models": [
+      "bloom_1b7",
+      "gemma2_2b",
+      "qwen3_1b7",
+      "xglm_1b7"
+    ],
+    "python": "3.12.16"
+  }
+}

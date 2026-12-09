@@ -1,0 +1,64 @@
+{
+  "timestamp_utc": "2026-12-09T21:23:08+00:00",
+  "git": {
+    "sha": "96b8c669abb168bb991576af4fd8e51634f919e7",
+    "dirty": true
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "config": {
+    "name": "e1_corrections",
+    "seed": 20261127,
+    "iterations": 2000,
+    "pitprops": {
+      "m": 6,
+      "cardinalities": [
+        13,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60
+      ]
+    },
+    "planted": {
+      "p": 100,
+      "n": 300,
+      "m": 3,
+      "k": 15,
+      "sv": [
+        30.0,
+        25.0,
+        20.0
+      ],
+      "overlap": [
+        0,
+        5
+      ],
+      "noise": [
+        0.5,
+        1.0,
+        1.5
+      ],
+      "replicates": 5
+    },
+    "zheng": {
+      "m": 5,
+      "cardinalities": [
+        100,
+        250,
+        500,
+        1000
+      ],
+      "cache": "data/zheng_facs/_cache_zheng_facs_preprocessed.npz"
+    },
+    "figure": true
+  },
+  "counts": {
+    "rows": 86,
+    "zheng_used": true
+  }
+}

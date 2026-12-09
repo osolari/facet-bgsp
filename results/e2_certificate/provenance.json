@@ -1,0 +1,67 @@
+{
+  "timestamp_utc": "2026-12-09T00:36:25+00:00",
+  "git": {
+    "sha": "f9880a48839340fe86565064a1d3b33b390c3cd9",
+    "dirty": true
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "config": {
+    "name": "e2_certificate",
+    "A": [
+      [
+        2.0,
+        1.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "gamma": [
+      1.0,
+      1.0
+    ],
+    "period": "pi/2",
+    "grid": 2000000,
+    "figure": true
+  },
+  "counts": {
+    "summary": {
+      "grid": 2000000,
+      "h": 7.853981633974483e-07,
+      "lip_sum": 5.999999999999999,
+      "lip_sq": 35.99999999999999,
+      "theta_sum": 0.0,
+      "theta_sq": 0.7853981633974483,
+      "fsum_max_grid": 2.0,
+      "fsq_max_grid": 2.5147186257614296,
+      "fsum_upper": 2.00000235619449,
+      "fsq_upper": 2.5147327629283707,
+      "fsum_at_theta_sq": 1.5857864376269049,
+      "fsq_at_theta_sum": 2.0,
+      "enclosure_sum": [
+        [
+          0.0,
+          0.009251990364821942
+        ],
+        [
+          1.5615443364300747,
+          1.5707963267948966
+        ]
+      ],
+      "enclosure_sq": [
+        [
+          0.7834582299338566,
+          0.7873380968610401
+        ]
+      ],
+      "separation": 0.7742062395690347,
+      "disjoint": true,
+      "exact_fsum_max": 2.0,
+      "exact_fsq_max": 2.5147186257614287,
+      "exact_fsum_at_sqmax": 1.5857864376269049,
+      "exact_fsq_at_summax": 2.0
+    }
+  }
+}

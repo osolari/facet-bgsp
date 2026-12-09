@@ -1,0 +1,27 @@
+# E2c/E2d identification, exact local rates, identify-then-solve (P1 Section sec:local).
+name: e2_local
+seed: 20261126
+single:
+  p: 40
+  n: 120
+  k: 10
+  sv: [6.0, 4.0]
+  noise: 0.25
+  gammas: [0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5]
+  replicates: 10
+  iterations: 3000
+  window: 5
+  rate_window: [1.0e-11, 1.0e-4]
+  illustrate: [4, 0]
+block:
+  p: 30
+  n: 90
+  m: 3
+  k: 8
+  sv: [7.0, 5.5, 4.5]
+  noise: 0.2
+  gammas: [0.2, 0.5, 0.8]
+  replicates: 6
+  iterations: 3000
+  rate_window: [1.0e-10, 1.0e-4]
+figure: true

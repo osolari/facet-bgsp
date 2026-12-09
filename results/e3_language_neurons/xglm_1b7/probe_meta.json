@@ -1,0 +1,15 @@
+{
+  "reselection_match": {
+    "asum": 1.0,
+    "asq": 1.0,
+    "asum_between": 1.0,
+    "asq_between": 1.0,
+    "pca": 1.0,
+    "varimax": 1.0,
+    "sparsepca": 1.0,
+    "contrast": 1.0,
+    "lape": 1.0,
+    "crane": 1.0,
+    "random": 1.0
+  }
+}

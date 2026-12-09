@@ -1,0 +1,79 @@
+{
+  "timestamp_utc": "2026-12-09T00:37:39+00:00",
+  "git": {
+    "sha": "f9880a48839340fe86565064a1d3b33b390c3cd9",
+    "dirty": true
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "config": {
+    "name": "e2_local",
+    "seed": 20261126,
+    "single": {
+      "p": 40,
+      "n": 120,
+      "k": 10,
+      "sv": [
+        6.0,
+        4.0
+      ],
+      "noise": 0.25,
+      "gammas": [
+        0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        1.05,
+        1.2,
+        1.35,
+        1.5
+      ],
+      "replicates": 10,
+      "iterations": 3000,
+      "window": 5,
+      "rate_window": [
+        1e-11,
+        0.0001
+      ],
+      "illustrate": [
+        4,
+        0
+      ]
+    },
+    "block": {
+      "p": 30,
+      "n": 90,
+      "m": 3,
+      "k": 8,
+      "sv": [
+        7.0,
+        5.5,
+        4.5
+      ],
+      "noise": 0.2,
+      "gammas": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "replicates": 6,
+      "iterations": 3000,
+      "rate_window": [
+        1e-10,
+        0.0001
+      ]
+    },
+    "figure": true
+  },
+  "counts": {
+    "single": 63,
+    "block": 18,
+    "skipped": {
+      "all_dead": 47,
+      "block_degenerate": 0
+    }
+  }
+}

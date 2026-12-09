@@ -1,118 +1,66 @@
 # facet-bgsp
 
-[![arXiv](https://img.shields.io/badge/arXiv-2610.25721-b31b1b.svg)](https://arxiv.org/abs/2610.25721)
-[![DOI](https://zenodo.org/badge/1424882738.svg)](https://doi.org/10.5281/zenodo.23460513)
-
-Reproducibility companion for the paper
-
-> **Corrected Block Sparse Spectral Optimization: Exact Models, Finite
-> Identification, and Local Dynamics**
-> Omid Solari (sAIm Research), 2026.
-
-This repository contains the driver scripts, YAML configs, LaTeX source,
-and smoke tests needed to regenerate every figure and table in the
-paper. The underlying numerical library is published separately as
-[`facet-core`](https://pypi.org/project/facet-core/) on PyPI (the bare
-`facet` name is held by an unrelated project; the Python import name is
-unchanged — `import facet`).
+Companion code for *Polar Ascent for Sparse PCA on the Stiefel Manifold: Exact Models, Finite Identification and Local Rates* (Omid Shams Solari, 2026), version 2.0.0. Archived on Zenodo under the concept DOI [10.5281/zenodo.23460512](https://doi.org/10.5281/zenodo.23460512), which resolves to the latest release. The estimators are in the [facet-core](https://pypi.org/project/facet-core/) library (import name `facet`); this package holds the experiment drivers, their configurations and smoke tests.
 
 ## Install
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e '.[dev]'          # drivers + tests
-python -m pip install -e '.[llm,scrna]'    # add transformers/torch + anndata extras
-python -m pytest -q                        # run the smoke suite
+python -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'      # facet-core>=0.2.0 from PyPI
+pytest -q                    # the E3 smoke test is skipped unless the gpu extra is installed
 ```
 
-The library itself (`facet-core>=0.1.1`, imported as `facet`) pins the algorithms the paper proves
-properties about (A-SUM / A-SQ objectives, Safeguarded Riemannian
-Ascent, safe-screening, support-aware refit). Everything in this
-repository is a thin driver layer that calls into it.
+## Layout
 
-## Repository layout
+- `src/facet_bgsp/experiments/`: one driver per experiment; `configs/`: their YAML files; `tests/`: smoke tests.
+- Each driver writes `runs/<driver>/`: a CSV with one row per measured unit, `provenance.json` (commit, library versions, configuration, attempted and skipped counts) and `numbers.tex` (the macros quoted in the paper).
+- `results/`: the outputs of the runs behind the paper, as the drivers wrote them to `runs/`: CSVs, `provenance.json`, `numbers.tex` and figures, and for E3 the selected ensembles (`ensembles.npz`, `probe_ensembles.npz`) and per-model tables. The per-layer activation caches and the steering means are left out; the drivers recompute them.
+- `python -m facet_bgsp.export` copies the figures and macros into `docs/manuscripts/01_bgsp` in the FACET monorepo (Overleaf project `01_bgsp`), and elsewhere into `manuscript/shared/`. The manuscript source is not part of this repository.
 
-```text
-experiments/   # one driver per figure (Q1..Q4, A4, T2..T3, M1..M10)
-configs/       # deterministic YAML for each driver
-runs/          # populated by driver output (CSV, PNG, provenance JSON)
-tests/         # smoke tests exercising each driver on tiny fixtures
-```
+| Paper | Driver |
+|---|---|
+| Figure 3 (identified cell on the sphere) | `python -m facet_bgsp.trs_sphere` |
+| Figure 4 and the numbers of Section 8.1 | `e1_corrections` |
+| Figure 5 (disjoint maximiser sets) | `e2_certificate` |
+| Figure 6 and the finite-length numbers of Section 8.2 | `e2_convergence` |
+| Figure 7 and the identification and rate numbers of Section 8.2 | `e2_local` |
+| Figures 9 to 11, Table 2 and the numbers of Section 8.3 | `e3_language_neurons` (GPU) |
 
-Paper source does not live in this repository; it is maintained in a
-separate private Overleaf project and published as the arXiv preprint
-cited in `CITATION.cff`.
+Figures 1, 2 and 8 and Table 1 are drawn in TikZ in the manuscript source.
 
-## Reproducing a figure
+## Reproduce Sections 8.1 and 8.2 (CPU, minutes)
 
-Every figure in the paper's results section is regenerated from a
-single YAML config.
+From this directory:
 
 ```bash
-# Classical / Tier-1
-python experiments/q1_sum_vs_sq.py            --config configs/q1_sum_vs_sq.yaml           --output-dir runs/q1    --hero
-python experiments/q3_margin_identification.py --config configs/q3_margin_identification.yaml --output-dir runs/q3  --hero
-python experiments/q4_local_rate.py           --config configs/q4_local_rate.yaml          --output-dir runs/q4    --hero
-
-# Modern-AI / M-panels
-python experiments/m2_monosemanticity.py      --config configs/m2_monosemanticity.yaml     --output-dir runs/m2    --hero
-python experiments/m4_facet_vs_sae.py         --config configs/m4_facet_vs_sae.yaml        --output-dir runs/m4    --hero
-python experiments/m7_safe_screening.py       --config configs/m7_safe_screening.yaml      --output-dir runs/m7    --hero
-
-# Real-world (M8 finance, M9 scRNA, M10 agentic AI)
-python experiments/m8_finance.py              --config configs/m8_finance.yaml             --output-dir runs/m8    --hero
-python experiments/m9_scrna.py                --config configs/m9_scrna.yaml               --output-dir runs/m9    --hero --interpretability
-python experiments/m9_zheng_facs.py           --config configs/m9_zheng_facs.yaml          --output-dir runs/m9_zheng_facs    --hero --interpretability
-python experiments/m9_zheng68k.py             --config configs/m9_zheng68k.yaml            --output-dir runs/m9_zheng68k      --hero --interpretability
-python experiments/m9_tabula_muris.py         --config configs/m9_tabula_muris.yaml        --output-dir runs/m9_tabula_muris  --hero --interpretability
-python experiments/m10_agentic.py             --config configs/m10_agentic.yaml            --output-dir runs/m10   --hero
+python -m facet_bgsp.experiments.e2_certificate
+python -m facet_bgsp.experiments.e2_convergence
+python -m facet_bgsp.experiments.e2_local
+python -m facet.datasets.zheng_facs              # once: downloads the 10x matrices, writes data/zheng_facs/
+python -m facet_bgsp.experiments.e1_corrections  # or --part pitprops | planted | zheng:<k>
+python -m facet_bgsp.trs_sphere
+python -m facet_bgsp.export
 ```
 
-Each driver writes a sidecar `<name>.provenance.json` next to the CSV so
-every PNG in the paper is traceable back to the exact seed, config, and
-cell / HVG / token counts used.
+`facet.datasets.zheng_facs` downloads eight FACS-sorted PBMC populations of Zheng et al. (2017) from the 10x Genomics CDN and preprocesses them into the 15,993 x 2000 matrix used in Section 8.1 (`data/zheng_facs/_cache_zheng_facs_preprocessed.npz`, the path in `configs/e1_corrections.yaml`). Without the cache, E1 runs on Pitprops and the planted data only. In the FACET monorepo `data/zheng_facs` links to the copy built for P7.
 
-## First-run data downloads
+The macros agree to the last printed digit across platforms, except two counts taken at floating-point resolution in `e2_convergence` (`ConvSafeItersMax`, `ConvStepResolution`), which depend on the BLAS and CPU: the paper's values come from arm64 (1660 and 23); an x86_64 run gave 1659 and 8.
 
-Some drivers fetch real public datasets on first run and cache them
-locally under `runs/`:
+## E3 (GPU)
 
-| Driver           | Dataset                            | Size      | Host                              |
-|------------------|------------------------------------|-----------|-----------------------------------|
-| `m8_finance`     | Fama-French 48 industry portfolios | ~0.6 MB   | Ken French data library           |
-| `m9_scrna`       | 10x Genomics PBMC 3k               | ~8 MB     | `cf.10xgenomics.com`              |
-| `m9_zheng_facs`  | Zheng17 bead-purified PBMCs        | ~150 MB   | `cf.10xgenomics.com` (8 samples)  |
-| `m9_zheng68k`    | 10x fresh 68k PBMC donor A         | ~124 MB   | `cf.10xgenomics.com`              |
-| `m9_tabula_muris`| Tabula Muris FACS v2               | ~290 MB   | figshare 5829687                  |
+Language-specific neuron ensembles in Gemma-2-2B, BLOOM-1b7, Qwen3-1.7B-Base and XGLM-1.7B (manuscript Section `sec:e3`; configuration `configs/e3_language_neurons.yaml`).
 
-All downloads use `urllib` with a `curl` fallback so they work on networks
-with TLS interception. Cached matrices live under
-`runs/<driver>/_cache_*.npz` and `runs/<driver>/raw/`; subsequent runs
-hit the cache instead of the network.
+```bash
+pip install -e '.[gpu]'
+huggingface-cli login                   # FLORES+ and Gemma-2 are gated: accept both licences first
+python -m facet_bgsp.experiments.e3_language_neurons --model gemma2_2b --stage all
+python -m facet_bgsp.experiments.e3_language_neurons --model bloom_1b7 --stage all
+python -m facet_bgsp.experiments.e3_language_neurons --model qwen3_1b7 --stage all
+python -m facet_bgsp.experiments.e3_language_neurons --model xglm_1b7 --stage all
+python -m facet_bgsp.experiments.e3_language_neurons --stage summarise
+python -m facet_bgsp.export             # copies the E3 figure and macros into the manuscript
+```
 
-## Where the paper lives
+Stages (`extract`, `select`, `evaluate`, `steer`, `probe`) are resumable and can be run one at a time with `--stage <name>`. Outputs go to `runs/e3_language_neurons/<model>/`; the per-layer caches under `cache/` take about 30 GB for Gemma-2-2B. `probe` extracts statistics on the evaluation split, repeats the selection with timers (`timing.csv`, `cost.csv`; the repeated ensembles are checked against `ensembles.npz`) and fits held-out language-identification probes on the selected units (`probe.csv`); for models already run it needs only the `cache/select` statistics. Qwen-Scope SAE statistics take about 28 GB for Qwen3-1.7B. `summarise` writes `e3_language_neurons.csv` (one row per model, budget and method, with 95% bootstrap intervals), `e3_language_neurons_probe.csv`, `e3_language_neurons_cost.csv`, `numbers.tex` and the figures (selectivity, LangSpec-F1, language identification, and a one-row version for the slides).
 
-LaTeX source is **not** in this repository. The paper is maintained in a
-private Overleaf project and published on arXiv (identifier in
-`CITATION.cff` once posted). This repository exists so an arXiv reader
-can `pip install -e .` and regenerate every figure from the deterministic
-YAML configs. The regenerated PNGs land under `runs/<driver>/`; the
-exact artefacts included in the published PDF are tagged at this
-repository's release that matches the arXiv version.
-
-## Citing
-
-If you use this repository or the library it depends on, please cite:
-
-- The paper: [`arXiv:2610.25721`](https://arxiv.org/abs/2610.25721).
-- The library release `facet-core==0.1.1` on PyPI.
-- The companion repository via its Zenodo DOI
-  [`10.5281/zenodo.23460513`](https://doi.org/10.5281/zenodo.23460513)
-  (concept DOI; resolves to the latest version). For v1.0.0 pinning use
-  [`10.5281/zenodo.23460512`](https://doi.org/10.5281/zenodo.23460512).
-
-## License
-
-MIT, see `LICENSE`.
+`pytest tests/test_e3_smoke.py` runs every stage on tiny random models on a CPU (needs the `gpu` extra installed).

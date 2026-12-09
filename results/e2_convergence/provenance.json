@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-12-09T00:37:26+00:00",
+  "git": {
+    "sha": "f9880a48839340fe86565064a1d3b33b390c3cd9",
+    "dirty": true
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "config": {
+    "name": "e2_convergence",
+    "seed": 20261125,
+    "asafe": {
+      "t0_scale": 1.0,
+      "beta": 0.5,
+      "sigma": 0.0001,
+      "grad_tol": 1e-08,
+      "iterations": 5000
+    },
+    "settings": [
+      {
+        "name": "single",
+        "m": 1,
+        "p": 60,
+        "n": 200,
+        "k": 12,
+        "sv": [
+          6.0
+        ],
+        "noise": 0.3,
+        "gamma": 0.6,
+        "objectives": [
+          "sq",
+          "sum"
+        ],
+        "iterations": 400,
+        "replicates": 20
+      },
+      {
+        "name": "block",
+        "m": 3,
+        "p": 60,
+        "n": 200,
+        "k": 12,
+        "sv": [
+          8.0,
+          6.0,
+          4.5
+        ],
+        "noise": 0.3,
+        "gamma": 0.6,
+        "objectives": [
+          "sq",
+          "sum"
+        ],
+        "iterations": 600,
+        "replicates": 20
+      },
+      {
+        "name": "deadlimit",
+        "gamma": [
+          1.0,
+          1.0
+        ],
+        "objectives": [
+          "sq"
+        ],
+        "iterations": 300,
+        "replicates": 20
+      }
+    ],
+    "figure": true
+  },
+  "counts": {
+    "runs": 200
+  }
+}

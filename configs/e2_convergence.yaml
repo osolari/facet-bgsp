@@ -1,0 +1,13 @@
+# E2b finite length of A-FULL and A-SAFE (P1 Section sec:convergence).
+# A-SAFE: t0 = t0_scale / L0 with L0 = 2||A||^2 (A-SQ) or ||A|| (A-SUM); stop when
+# ||grad F||_F <= grad_tol * G or the line search reaches working precision.
+name: e2_convergence
+seed: 20261125
+asafe: {t0_scale: 1.0, beta: 0.5, sigma: 1.0e-4, grad_tol: 1.0e-8, iterations: 5000}
+settings:
+  - {name: single, m: 1, p: 60, n: 200, k: 12, sv: [6.0], noise: 0.3, gamma: 0.6,
+     objectives: [sq, sum], iterations: 400, replicates: 20}
+  - {name: block, m: 3, p: 60, n: 200, k: 12, sv: [8.0, 6.0, 4.5], noise: 0.3, gamma: 0.6,
+     objectives: [sq, sum], iterations: 600, replicates: 20}
+  - {name: deadlimit, gamma: [1.0, 1.0], objectives: [sq], iterations: 300, replicates: 20}
+figure: true

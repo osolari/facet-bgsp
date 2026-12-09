@@ -1,0 +1,13 @@
+# E1 corrections on real and planted data (P1 Section sec:experiments).
+name: e1_corrections
+seed: 20261127
+iterations: 2000
+pitprops: {m: 6, cardinalities: [13, 18, 24, 30, 36, 42, 48, 54, 60]}
+planted: {p: 100, n: 300, m: 3, k: 15, sv: [30.0, 25.0, 20.0], overlap: [0, 5],
+          noise: [0.5, 1.0, 1.5], replicates: 5}
+zheng:
+  m: 5
+  cardinalities: [100, 250, 500, 1000]
+  # Built by: python -m facet.datasets.zheng_facs (see README).
+  cache: data/zheng_facs/_cache_zheng_facs_preprocessed.npz
+figure: true

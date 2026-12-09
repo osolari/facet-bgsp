@@ -1,46 +1,33 @@
 cff-version: 1.2.0
 message: >
-  Please cite both the paper and this companion repository via its
-  Zenodo concept DOI.
-title: "facet-bgsp: reproducibility companion for Corrected Block Sparse Spectral Optimization"
-version: 1.0.0
-date-released: "2026-10-17"
-doi: 10.5281/zenodo.23460513
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.23460513
-    description: Concept DOI (resolves to the latest version).
-  - type: doi
-    value: 10.5281/zenodo.23460512
-    description: Version DOI pinning v1.0.0.
+  If you use this software, please cite the paper below and this release.
+  The library is facet-core on PyPI (import name facet).
+title: "facet-bgsp: companion code for Polar Ascent for Sparse PCA on the Stiefel Manifold"
+version: 2.0.0
+doi: 10.5281/zenodo.23460512
 license: MIT
 repository-code: "https://github.com/osolari/facet-bgsp"
 authors:
   - family-names: Solari
-    given-names: Omid
+    given-names: Omid Shams
     email: solari@berkeley.edu
+    affiliation: sAIm Labs
 keywords:
   - sparse PCA
-  - block generalized power method
   - Stiefel manifold
-  - Kurdyka-Lojasiewicz convergence
-  - safe screening
-  - interpretability
-  - sparse autoencoder
-  - single-cell RNA-seq
+  - polar ascent
+  - generalised power method
+  - support identification
+  - language-specific neurons
 preferred-citation:
   type: article
-  title: "Corrected Block Sparse Spectral Optimization: Exact Models, Finite Identification, and Local Dynamics"
+  title: "Polar Ascent for Sparse PCA on the Stiefel Manifold: Exact Models, Finite Identification and Local Rates"
   authors:
     - family-names: Solari
-      given-names: Omid
+      given-names: Omid Shams
   year: 2026
   url: "https://arxiv.org/abs/2610.25721"
   identifiers:
     - type: other
       value: "arXiv:2610.25721"
-      description: arXiv preprint identifier (posted 2026-10-20).
-  notes: >
-    arXiv:2610.25721. The paper corresponds to v1.0.0 of this companion
-    repository (doi:10.5281/zenodo.23460512) and v0.1.1 of the
-    facet-core library on PyPI.
+      description: arXiv identifier (version 2 is this paper; version 1 had the title Corrected Block Sparse Spectral Optimization)
